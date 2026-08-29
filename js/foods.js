@@ -1,0 +1,100 @@
+// 食品データベース(概算値)。baseAmountはunit単位での基準量。
+// kcal/p(たんぱく質)/f(脂質)/c(炭水化物)はbaseAmountあたりの値(g)。
+export const FOODS = [
+  // 主食
+  { id: 'rice_bowl', name: 'ごはん(茶碗1杯)', category: '主食', baseAmount: 150, unit: 'g', kcal: 252, p: 3.8, f: 0.5, c: 55.7 },
+  { id: 'rice_100', name: 'ごはん', category: '主食', baseAmount: 100, unit: 'g', kcal: 168, p: 2.5, f: 0.3, c: 37.1 },
+  { id: 'genmai', name: '玄米ごはん', category: '主食', baseAmount: 150, unit: 'g', kcal: 228, p: 4.2, f: 1.5, c: 51.3 },
+  { id: 'bread_slice', name: '食パン(6枚切り1枚)', category: '主食', baseAmount: 60, unit: '枚', kcal: 158, p: 5.6, f: 2.6, c: 28.0 },
+  { id: 'bread_roll', name: 'ロールパン(1個)', category: '主食', baseAmount: 30, unit: '個', kcal: 95, p: 3.0, f: 2.7, c: 14.6 },
+  { id: 'udon', name: 'うどん(茹で1玉)', category: '主食', baseAmount: 250, unit: '玉', kcal: 263, p: 6.5, f: 1.0, c: 55.0 },
+  { id: 'soba', name: 'そば(茹で1玉)', category: '主食', baseAmount: 200, unit: '玉', kcal: 264, p: 9.6, f: 2.0, c: 52.0 },
+  { id: 'ramen_noodle', name: 'ラーメン(麺・スープ込み)', category: '主食', baseAmount: 1, unit: '杯', kcal: 470, p: 20.0, f: 15.0, c: 65.0 },
+  { id: 'pasta', name: 'パスタ(茹で100g)', category: '主食', baseAmount: 100, unit: 'g', kcal: 165, p: 5.8, f: 0.9, c: 32.2 },
+  { id: 'onigiri', name: 'おにぎり(1個)', category: '主食', baseAmount: 1, unit: '個', kcal: 180, p: 3.0, f: 0.5, c: 39.0 },
+  { id: 'cup_noodle', name: 'カップ麺(1個)', category: '主食', baseAmount: 1, unit: '個', kcal: 400, p: 9.0, f: 17.0, c: 55.0 },
+  { id: 'sandwich', name: 'サンドイッチ(1パック)', category: '主食', baseAmount: 1, unit: 'パック', kcal: 350, p: 13.0, f: 15.0, c: 40.0 },
+
+  // 肉・魚・卵・大豆
+  { id: 'chicken_breast', name: '鶏むね肉(皮なし)', category: '肉・魚・卵', baseAmount: 100, unit: 'g', kcal: 116, p: 23.3, f: 1.9, c: 0 },
+  { id: 'chicken_thigh', name: '鶏もも肉(皮つき)', category: '肉・魚・卵', baseAmount: 100, unit: 'g', kcal: 200, p: 16.6, f: 14.0, c: 0 },
+  { id: 'pork_loin', name: '豚ロース', category: '肉・魚・卵', baseAmount: 100, unit: 'g', kcal: 263, p: 19.3, f: 19.2, c: 0.2 },
+  { id: 'beef_lean', name: '牛もも肉(赤身)', category: '肉・魚・卵', baseAmount: 100, unit: 'g', kcal: 196, p: 21.3, f: 12.1, c: 0.5 },
+  { id: 'ground_meat', name: '合いびき肉', category: '肉・魚・卵', baseAmount: 100, unit: 'g', kcal: 251, p: 17.2, f: 20.4, c: 0.4 },
+  { id: 'salmon', name: '鮭(1切れ)', category: '肉・魚・卵', baseAmount: 80, unit: '切れ', kcal: 178, p: 17.8, f: 10.6, c: 0.1 },
+  { id: 'saba', name: '鯖', category: '肉・魚・卵', baseAmount: 100, unit: 'g', kcal: 247, p: 20.6, f: 16.8, c: 0.3 },
+  { id: 'tuna_can', name: 'ツナ缶(1缶)', category: '肉・魚・卵', baseAmount: 70, unit: '缶', kcal: 130, p: 12.6, f: 8.4, c: 0.1 },
+  { id: 'shrimp', name: 'えび', category: '肉・魚・卵', baseAmount: 100, unit: 'g', kcal: 90, p: 21.6, f: 0.6, c: 0.1 },
+  { id: 'egg', name: '卵(1個)', category: '肉・魚・卵', baseAmount: 1, unit: '個', kcal: 91, p: 7.4, f: 6.2, c: 0.2 },
+  { id: 'tofu', name: '豆腐(1/2丁)', category: '肉・魚・卵', baseAmount: 150, unit: '丁', kcal: 84, p: 7.4, f: 5.4, c: 2.7 },
+  { id: 'natto', name: '納豆(1パック)', category: '肉・魚・卵', baseAmount: 45, unit: 'パック', kcal: 90, p: 7.4, f: 4.5, c: 5.4 },
+  { id: 'edamame', name: '枝豆', category: '肉・魚・卵', baseAmount: 100, unit: 'g', kcal: 135, p: 11.7, f: 6.2, c: 8.8 },
+  { id: 'ham', name: 'ハム(2枚)', category: '肉・魚・卵', baseAmount: 40, unit: '枚', kcal: 74, p: 6.5, f: 5.4, c: 0.8 },
+  { id: 'sausage', name: 'ウインナー(2本)', category: '肉・魚・卵', baseAmount: 40, unit: '本', kcal: 128, p: 5.2, f: 11.6, c: 1.2 },
+
+  // 野菜・果物
+  { id: 'cabbage', name: 'キャベツ', category: '野菜・果物', baseAmount: 100, unit: 'g', kcal: 23, p: 1.3, f: 0.2, c: 5.2 },
+  { id: 'lettuce', name: 'レタス', category: '野菜・果物', baseAmount: 100, unit: 'g', kcal: 12, p: 0.6, f: 0.1, c: 2.8 },
+  { id: 'tomato', name: 'トマト(1個)', category: '野菜・果物', baseAmount: 150, unit: '個', kcal: 29, p: 1.1, f: 0.2, c: 6.9 },
+  { id: 'broccoli', name: 'ブロッコリー', category: '野菜・果物', baseAmount: 100, unit: 'g', kcal: 33, p: 4.3, f: 0.5, c: 5.2 },
+  { id: 'carrot', name: 'にんじん', category: '野菜・果物', baseAmount: 100, unit: 'g', kcal: 39, p: 0.7, f: 0.2, c: 9.3 },
+  { id: 'onion', name: '玉ねぎ', category: '野菜・果物', baseAmount: 100, unit: 'g', kcal: 37, p: 1.0, f: 0.1, c: 8.8 },
+  { id: 'potato', name: 'じゃがいも(1個)', category: '野菜・果物', baseAmount: 100, unit: '個', kcal: 76, p: 1.6, f: 0.1, c: 17.6 },
+  { id: 'sweet_potato', name: 'さつまいも', category: '野菜・果物', baseAmount: 100, unit: 'g', kcal: 134, p: 1.2, f: 0.2, c: 31.5 },
+  { id: 'mushroom', name: 'きのこ類', category: '野菜・果物', baseAmount: 100, unit: 'g', kcal: 22, p: 2.7, f: 0.3, c: 4.8 },
+  { id: 'spinach', name: 'ほうれん草', category: '野菜・果物', baseAmount: 100, unit: 'g', kcal: 20, p: 2.2, f: 0.4, c: 3.1 },
+  { id: 'banana', name: 'バナナ(1本)', category: '野菜・果物', baseAmount: 100, unit: '本', kcal: 86, p: 1.1, f: 0.2, c: 22.5 },
+  { id: 'apple', name: 'りんご(1/2個)', category: '野菜・果物', baseAmount: 150, unit: '個', kcal: 81, p: 0.2, f: 0.2, c: 22.5 },
+  { id: 'orange', name: 'みかん(1個)', category: '野菜・果物', baseAmount: 100, unit: '個', kcal: 49, p: 0.7, f: 0.1, c: 12.0 },
+  { id: 'grape', name: 'ぶどう', category: '野菜・果物', baseAmount: 100, unit: 'g', kcal: 59, p: 0.4, f: 0.1, c: 15.7 },
+
+  // 乳製品
+  { id: 'milk', name: '牛乳(コップ1杯)', category: '乳製品', baseAmount: 200, unit: 'ml', kcal: 134, p: 6.6, f: 7.6, c: 9.6 },
+  { id: 'yogurt', name: 'ヨーグルト(無糖)', category: '乳製品', baseAmount: 100, unit: 'g', kcal: 62, p: 3.6, f: 3.0, c: 4.9 },
+  { id: 'cheese', name: 'スライスチーズ(1枚)', category: '乳製品', baseAmount: 18, unit: '枚', kcal: 61, p: 4.1, f: 4.7, c: 0.2 },
+  { id: 'natural_cheese', name: 'カマンベールチーズ', category: '乳製品', baseAmount: 100, unit: 'g', kcal: 291, p: 19.1, f: 24.7, c: 0.9 },
+
+  // 飲み物
+  { id: 'coffee_black', name: 'コーヒー(ブラック)', category: '飲み物', baseAmount: 200, unit: 'ml', kcal: 4, p: 0.2, f: 0, c: 0.7 },
+  { id: 'latte', name: 'カフェラテ', category: '飲み物', baseAmount: 250, unit: 'ml', kcal: 130, p: 6.5, f: 7.0, c: 10.0 },
+  { id: 'green_tea', name: '緑茶', category: '飲み物', baseAmount: 200, unit: 'ml', kcal: 0, p: 0, f: 0, c: 0 },
+  { id: 'cola', name: 'コーラ', category: '飲み物', baseAmount: 350, unit: 'ml', kcal: 158, p: 0, f: 0, c: 39.6 },
+  { id: 'orange_juice', name: 'オレンジジュース', category: '飲み物', baseAmount: 200, unit: 'ml', kcal: 84, p: 1.4, f: 0.2, c: 21.4 },
+  { id: 'beer', name: 'ビール(350ml)', category: '飲み物', baseAmount: 350, unit: '缶', kcal: 140, p: 1.1, f: 0, c: 10.9 },
+  { id: 'wine', name: 'ワイン(グラス1杯)', category: '飲み物', baseAmount: 120, unit: '杯', kcal: 88, p: 0.1, f: 0, c: 2.4 },
+  { id: 'chuhai', name: '缶チューハイ(350ml)', category: '飲み物', baseAmount: 350, unit: '缶', kcal: 168, p: 0, f: 0, c: 10.5 },
+  { id: 'sports_drink', name: 'スポーツドリンク', category: '飲み物', baseAmount: 500, unit: 'ml', kcal: 105, p: 0, f: 0, c: 26.0 },
+
+  // 調味料・油
+  { id: 'mayo', name: 'マヨネーズ(大さじ1)', category: '調味料・油', baseAmount: 12, unit: '大さじ', kcal: 80, p: 0.2, f: 8.7, c: 0.4 },
+  { id: 'oil', name: 'サラダ油(大さじ1)', category: '調味料・油', baseAmount: 12, unit: '大さじ', kcal: 111, p: 0, f: 12.0, c: 0 },
+  { id: 'soy_sauce', name: '醤油(大さじ1)', category: '調味料・油', baseAmount: 18, unit: '大さじ', kcal: 13, p: 1.4, f: 0, c: 1.7 },
+  { id: 'butter', name: 'バター(大さじ1)', category: '調味料・油', baseAmount: 12, unit: '大さじ', kcal: 89, p: 0.1, f: 9.7, c: 0 },
+  { id: 'sugar', name: '砂糖(大さじ1)', category: '調味料・油', baseAmount: 9, unit: '大さじ', kcal: 35, p: 0, f: 0, c: 9.0 },
+  { id: 'dressing', name: 'ドレッシング(大さじ1)', category: '調味料・油', baseAmount: 15, unit: '大さじ', kcal: 60, p: 0.1, f: 5.8, c: 2.0 },
+
+  // お菓子・スイーツ
+  { id: 'chocolate', name: '板チョコ(1/2枚)', category: 'お菓子・スイーツ', baseAmount: 25, unit: '枚', kcal: 140, p: 1.6, f: 8.9, c: 13.9 },
+  { id: 'potato_chips', name: 'ポテトチップス(1袋)', category: 'お菓子・スイーツ', baseAmount: 60, unit: '袋', kcal: 336, p: 3.0, f: 21.6, c: 32.4 },
+  { id: 'cookie', name: 'クッキー(2枚)', category: 'お菓子・スイーツ', baseAmount: 20, unit: '枚', kcal: 100, p: 1.2, f: 4.8, c: 13.0 },
+  { id: 'cake', name: 'ショートケーキ(1切れ)', category: 'お菓子・スイーツ', baseAmount: 100, unit: '切れ', kcal: 344, p: 6.9, f: 14.7, c: 46.7 },
+  { id: 'donut', name: 'ドーナツ(1個)', category: 'お菓子・スイーツ', baseAmount: 60, unit: '個', kcal: 226, p: 4.5, f: 11.2, c: 27.5 },
+  { id: 'ice_cream', name: 'アイスクリーム(1個)', category: 'お菓子・スイーツ', baseAmount: 100, unit: '個', kcal: 180, p: 3.9, f: 8.0, c: 23.2 },
+  { id: 'senbei', name: 'せんべい(1枚)', category: 'お菓子・スイーツ', baseAmount: 20, unit: '枚', kcal: 75, p: 1.4, f: 0.2, c: 17.0 },
+  { id: 'pudding', name: 'プリン(1個)', category: 'お菓子・スイーツ', baseAmount: 100, unit: '個', kcal: 126, p: 5.5, f: 5.0, c: 14.7 },
+
+  // 外食・惣菜
+  { id: 'curry_rice', name: 'カレーライス', category: '外食・惣菜', baseAmount: 1, unit: '皿', kcal: 760, p: 15.0, f: 24.0, c: 111.0 },
+  { id: 'gyudon', name: '牛丼(並)', category: '外食・惣菜', baseAmount: 1, unit: '杯', kcal: 733, p: 20.9, f: 22.7, c: 106.6 },
+  { id: 'katsudon', name: 'かつ丼', category: '外食・惣菜', baseAmount: 1, unit: '杯', kcal: 900, p: 30.0, f: 30.0, c: 120.0 },
+  { id: 'karaage', name: '唐揚げ(3個)', category: '外食・惣菜', baseAmount: 90, unit: '個', kcal: 270, p: 16.0, f: 18.0, c: 10.0 },
+  { id: 'tonkatsu', name: 'とんかつ(1枚)', category: '外食・惣菜', baseAmount: 150, unit: '枚', kcal: 450, p: 25.0, f: 32.0, c: 15.0 },
+  { id: 'sushi', name: '寿司(1貫)', category: '外食・惣菜', baseAmount: 1, unit: '貫', kcal: 45, p: 2.5, f: 0.4, c: 7.5 },
+  { id: 'gyoza', name: '餃子(3個)', category: '外食・惣菜', baseAmount: 60, unit: '個', kcal: 150, p: 5.4, f: 7.5, c: 15.6 },
+  { id: 'yakiniku', name: '焼肉(1人前)', category: '外食・惣菜', baseAmount: 200, unit: '人前', kcal: 500, p: 30.0, f: 38.0, c: 4.0 },
+  { id: 'pizza', name: 'ピザ(1切れ)', category: '外食・惣菜', baseAmount: 100, unit: '切れ', kcal: 267, p: 10.5, f: 9.7, c: 34.7 },
+  { id: 'hamburger', name: 'ハンバーガー(1個)', category: '外食・惣菜', baseAmount: 1, unit: '個', kcal: 280, p: 13.0, f: 11.0, c: 32.0 },
+  { id: 'french_fries', name: 'フライドポテト(M)', category: '外食・惣菜', baseAmount: 135, unit: '個', kcal: 420, p: 4.5, f: 20.0, c: 55.0 },
+  { id: 'miso_soup', name: '味噌汁', category: '外食・惣菜', baseAmount: 1, unit: '杯', kcal: 40, p: 2.9, f: 1.2, c: 4.5 },
+  { id: 'salad', name: 'サラダ(コンビニ)', category: '外食・惣菜', baseAmount: 1, unit: 'パック', kcal: 80, p: 3.0, f: 3.5, c: 9.0 },
+];

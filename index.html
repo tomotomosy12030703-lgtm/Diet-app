@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22c55e">
+<title>ダイエット記録</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1 id="topbar-title">ホーム</h1>
+  <span class="topbar-date" id="topbar-date"></span>
+</header>
+
+<main id="app">
+
+  <!-- ホーム -->
+  <section class="view view-active" id="view-home" data-view="home">
+    <div class="card score-card" id="home-score-card">
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 100 100">
+          <circle class="score-ring-track" cx="50" cy="50" r="42"></circle>
+          <circle class="score-ring-fill" id="score-ring-fill" cx="50" cy="50" r="42"></circle>
+        </svg>
+        <div class="score-ring-value">
+          <span id="home-score-value">–</span>
+          <span class="score-ring-unit">点</span>
+        </div>
+      </div>
+      <div class="score-body">
+        <div class="score-title">今日の調子</div>
+        <div class="score-comment" id="home-score-comment">記録するとスコアが表示されます</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">今日の体重</div>
+      <div class="weight-input-row">
+        <input type="number" id="home-weight-input" step="0.1" placeholder="例: 62.5">
+        <span class="unit">kg</span>
+        <button class="btn btn-primary" id="home-weight-save">保存</button>
+      </div>
+      <div class="bmi-line" id="home-bmi"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-intake">
+        <div class="stat-label">摂取カロリー</div>
+        <div class="stat-value" id="home-intake">0</div>
+        <div class="stat-unit">kcal</div>
+      </div>
+      <div class="stat-card stat-burn">
+        <div class="stat-label">運動消費</div>
+        <div class="stat-value" id="home-burned">0</div>
+        <div class="stat-unit">kcal</div>
+      </div>
+      <div class="stat-card stat-net">
+        <div class="stat-label">収支</div>
+        <div class="stat-value" id="home-net">0</div>
+        <div class="stat-unit">kcal</div>
+      </div>
+      <div class="stat-card stat-remain">
+        <div class="stat-label">目標まで</div>
+        <div class="stat-value" id="home-remaining">-</div>
+        <div class="stat-unit">kcal</div>
+      </div>
+    </div>
+
+    <div class="card" id="home-budget-card" hidden>
+      <div class="card-title-row">
+        <span class="card-title">摂取カロリーの進捗</span>
+        <span id="budget-progress-label" class="card-title-badge">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="budget-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">今日の食事</div>
+      <div id="home-meal-list" class="list-compact"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">今日の運動</div>
+      <div id="home-exercise-list" class="list-compact"></div>
+    </div>
+  </section>
+
+  <!-- 食事 -->
+  <section class="view" id="view-meals" data-view="meals">
+    <div class="date-nav">
+      <button class="btn-icon" id="meals-date-prev">‹</button>
+      <input type="date" id="meals-date">
+      <button class="btn-icon" id="meals-date-next">›</button>
+    </div>
+
+    <div class="tabs" id="meal-type-tabs">
+      <button class="tab active" data-meal="朝食">朝食</button>
+      <button class="tab" data-meal="昼食">昼食</button>
+      <button class="tab" data-meal="夕食">夕食</button>
+      <button class="tab" data-meal="間食">間食</button>
+    </div>
+
+    <div class="card">
+      <input type="search" id="food-search" placeholder="食品名で検索(例: ごはん, 鶏)">
+      <div id="food-search-results" class="search-results"></div>
+      <div class="meal-quick-actions">
+        <button class="btn btn-link" id="open-custom-food">＋ カスタム食品を追加</button>
+        <button class="btn btn-link" id="open-photo-estimate">📷 写真から推定</button>
+      </div>
+      <input type="file" id="photo-estimate-input" accept="image/*" capture="environment" style="display:none">
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <span class="card-title">選択中の食事</span>
+        <span id="meal-total-kcal" class="card-title-badge">0 kcal</span>
+      </div>
+      <div id="meal-item-list" class="list-items"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">この日の合計</div>
+      <div id="day-total-kcal" class="day-total">0 kcal</div>
+    </div>
+  </section>
+
+  <!-- 運動 -->
+  <section class="view" id="view-exercise" data-view="exercise">
+    <div class="date-nav">
+      <button class="btn-icon" id="ex-date-prev">‹</button>
+      <input type="date" id="ex-date">
+      <button class="btn-icon" id="ex-date-next">›</button>
+    </div>
+
+    <div class="card">
+      <div class="form-row">
+        <label>運動の種類</label>
+        <select id="exercise-select"></select>
+      </div>
+      <div class="form-row">
+        <label>時間(分)</label>
+        <input type="number" id="exercise-duration" value="30" min="1">
+      </div>
+      <div class="exercise-preview" id="exercise-preview">約 0 kcal 消費</div>
+      <button class="btn btn-primary btn-block" id="exercise-add">追加する</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <span class="card-title">この日の運動記録</span>
+        <span id="exercise-total-kcal" class="card-title-badge">0 kcal</span>
+      </div>
+      <div id="exercise-item-list" class="list-items"></div>
+    </div>
+  </section>
+
+  <!-- 記録・グラフ -->
+  <section class="view" id="view-records" data-view="records">
+    <div class="tabs" id="range-tabs">
+      <button class="tab" data-range="7">7日</button>
+      <button class="tab active" data-range="30">30日</button>
+      <button class="tab" data-range="90">90日</button>
+      <button class="tab" data-range="all">全期間</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">体重の推移</div>
+      <canvas id="weight-chart"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-title">カロリー収支</div>
+      <canvas id="calorie-chart"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-title">日別記録</div>
+      <div id="records-table" class="records-table"></div>
+    </div>
+  </section>
+
+  <!-- 設定 -->
+  <section class="view" id="view-settings" data-view="settings">
+    <div class="card">
+      <div class="card-title">プロフィール</div>
+      <div class="form-row">
+        <label>身長(cm)</label>
+        <input type="number" id="set-height" step="0.1">
+      </div>
+      <div class="form-row">
+        <label>年齢</label>
+        <input type="number" id="set-age">
+      </div>
+      <div class="form-row">
+        <label>性別</label>
+        <select id="set-gender">
+          <option value="">未設定</option>
+          <option value="male">男性</option>
+          <option value="female">女性</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>活動レベル</label>
+        <select id="set-activity">
+          <option value="1.2">ほとんど運動しない</option>
+          <option value="1.375">軽い運動(週1〜3日)</option>
+          <option value="1.55">中程度の運動(週3〜5日)</option>
+          <option value="1.725">激しい運動(週6〜7日)</option>
+          <option value="1.9">非常に激しい運動・肉体労働</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>目標体重(kg)</label>
+        <input type="number" id="set-target-weight" step="0.1">
+      </div>
+      <div class="form-row">
+        <label>目標摂取カロリー(kcal)</label>
+        <input type="number" id="set-target-calories" placeholder="未入力なら自動算出">
+      </div>
+      <div class="hint" id="tdee-hint"></div>
+      <button class="btn btn-primary btn-block" id="save-profile">保存</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">AIカロリー推定(写真)</div>
+      <div class="form-row">
+        <label>Anthropic APIキー</label>
+        <input type="password" id="set-api-key" placeholder="sk-ant-...">
+      </div>
+      <div class="hint">ご自身のAnthropic APIキーを使い、ブラウザから直接Claude APIを呼び出して写真から食品とカロリーを推定します。キーはこの端末のブラウザ内にのみ保存され、外部サーバーには送信されません。API利用分の料金はご自身のAnthropicアカウントに発生します。</div>
+      <button class="btn btn-primary btn-block" id="save-api-key">APIキーを保存</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">データ管理</div>
+      <button class="btn btn-block" id="export-data">データをエクスポート(JSON)</button>
+      <label class="btn btn-block" for="import-file" id="import-label">データをインポート</label>
+      <input type="file" id="import-file" accept="application/json" style="display:none">
+      <button class="btn btn-block btn-danger" id="reset-data">全データを削除</button>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="home">
+    <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h3.5v-6h4v6H17.5a1 1 0 0 0 1-1V9.5"/></svg></span>
+    <span>ホーム</span>
+  </button>
+  <button class="nav-btn" data-view="meals">
+    <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-8 8 8 8 0 0 1-8-8Z"/><path d="M8 12V6M12 12V4M16 12V6"/></svg></span>
+    <span>食事</span>
+  </button>
+  <button class="nav-btn" data-view="exercise">
+    <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l2 7 4-14 2 7h6"/></svg></span>
+    <span>運動</span>
+  </button>
+  <button class="nav-btn" data-view="records">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" class="nav-icon-bars"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="10"/></svg></span>
+    <span>記録</span>
+  </button>
+  <button class="nav-btn" data-view="settings">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" class="nav-icon-tune"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="7" cy="18" r="2.2"/></svg></span>
+    <span>設定</span>
+  </button>
+</nav>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-content"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
